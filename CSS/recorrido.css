@@ -1,0 +1,98 @@
+.contenedorRecorrido {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px;
+}
+
+.encabezadoRecorrido {
+    margin-bottom: 60px;
+}
+
+.encabezadoRecorrido h1 {
+    font-size: 3rem;
+    font-family: "Playfair Display", serif;
+    margin-bottom: 10px;
+}
+
+.encabezadoRecorrido span {
+    color: #d4af37;
+}
+
+.encabezadoRecorrido p {
+    color: #8ba094;
+    line-height: 1.6;
+}
+
+.lineaDelTiempo {
+    border-left: 3px solid #243b31;
+    padding-left: 30px;
+}
+
+body.claro .lineaDelTiempo {
+    border-color: #ccc;
+}
+
+.itemRecorrido {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.itemRecorrido::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background: #d4af37;
+    border-radius: 50%;
+}
+
+.fechaRecorrido {
+    display: block;
+    font-size: 0.9rem;
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.contenidoRecorrido {
+    background: #16261f;
+    padding: 20px;
+    border: 1px solid #243b31;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+body.claro .contenidoRecorrido {
+    background: #f2eee8;
+    border-color: #ccc;
+}
+
+.contenidoRecorrido:hover {
+    transform: translateX(10px);
+    border-color: #d4af37;
+}
+
+.contenidoRecorrido h3 {
+    font-family: "Playfair Display", serif;
+    margin-bottom: 10px;
+}
+
+.contenidoRecorrido p {
+    color: #8ba094;
+    line-height: 1.6;
+}
+
+body.claro .contenidoRecorrido p {
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .contenedorRecorrido {
+        padding: 60px 10px;
+    }
+
+    .encabezadoRecorrido h1 {
+        font-size: 2rem;
+    }
+}
