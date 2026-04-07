@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recorrido — Ricardo Flores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/recorrido.css">
+</head>
+<body>
+    <header>
+        <nav class="navegacion">
+            <a href="index.html" class="logo">RF</a>
+
+            <ul class="enlacesNavegacion">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#sobreMi">Sobre mí</a></li>
+                <li><a href="recorrido.html" class="activo">Recorrido</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+
+            <button class="botonTema" id="botonTema" type="button">☀️ Modo claro</button>
+        </nav>
+    </header>
+
+    <main class="contenedorRecorrido">
+        <section class="encabezadoRecorrido">
+            <h1>Mi <span>Recorrido</span></h1>
+            <p>Trayectoria profesional vinculada al desarrollo de software y a la enseñanza de contenidos técnicos.</p>
+        </section>
+
+        <section class="lineaDelTiempo">
+            <article class="itemRecorrido">
+                <time class="fechaRecorrido">2010 - Actualidad</time>
+                <div class="contenidoRecorrido">
+                    <h3>Docente universitario</h3>
+                    <p>Experiencia en el dictado de materias técnicas, acompañando a estudiantes en su formación académica.</p>
+                </div>
+            </article>
+
+            <article class="itemRecorrido">
+                <time class="fechaRecorrido">2005 - 2010</time>
+                <div class="contenidoRecorrido">
+                    <h3>Desarrollador de software</h3>
+                    <p>Participación en el desarrollo y mejora de sistemas informáticos para resolver necesidades concretas.</p>
+                </div>
+            </article>
+
+            <article class="itemRecorrido">
+                <time class="fechaRecorrido">1995 - 2005</time>
+                <div class="contenidoRecorrido">
+                    <h3>Analista de sistemas</h3>
+                    <p>Colaboración en proyectos orientados a organizar información y mejorar procesos de gestión.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ricardo Flores — Portfolio profesional</p>
+    </footer>
+
+    <script>
+        const botonTema = document.getElementById("botonTema");
+
+        if (localStorage.getItem("tema") === "claro") {
+            document.body.classList.add("claro");
+            botonTema.textContent = "🌙 Modo oscuro";
+        }
+
+        botonTema.addEventListener("click", function () {
+            document.body.classList.toggle("claro");
+
+            const temaClaroActivo = document.body.classList.contains("claro");
+            botonTema.textContent = temaClaroActivo ? "🌙 Modo oscuro" : "☀️ Modo claro";
+            localStorage.setItem("tema", temaClaroActivo ? "claro" : "oscuro");
+        });
+    </script>
+</body>
+</html>

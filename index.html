@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Flores — Portfolio Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navegacion">
+            <a href="#inicio" class="logo">RF</a>
+
+            <ul class="enlacesNavegacion">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobreMi">Sobre mí</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="recorrido.html">Recorrido</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <button class="botonTema" id="botonTema" type="button">☀️ Modo claro</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="portada">
+            <div class="contenidoPortada">
+                <span class="subtituloPortada">Desarrollo de software y enseñanza</span>
+                <h1>Ricardo <span>Flores</span></h1>
+                <p>Profesional del área de sistemas con experiencia en programación, análisis y enseñanza de contenidos técnicos.</p>
+
+                <div class="accionesPortada">
+                    <a href="#proyectos" class="botonPrincipal">Ver proyectos</a>
+                    <a href="#contacto" class="botonSecundario">Contacto</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobreMi">
+            <h2>Sobre mí</h2>
+            <div class="lineaDecorativa"></div>
+
+            <div class="grillaSobreMi">
+                <div class="fotoSobreMi">
+                    <img src="img/foto.jfif" alt="Foto de perfil profesional de Ricardo Flores">
+                </div>
+
+                <div class="textoSobreMi">
+                    <p>Soy un profesional de sistemas con experiencia en desarrollo de software y en docencia vinculada a materias técnicas.</p>
+                    <p>A lo largo de mi recorrido participé en distintos proyectos informáticos, trabajando tanto en la resolución de problemas como en la formación de estudiantes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <div class="lineaDecorativa"></div>
+
+            <div class="grillaHabilidades">
+                <article class="habilidad">Programación en C, Java y Python</article>
+                <article class="habilidad">Desarrollo web con HTML, CSS y JavaScript</article>
+                <article class="habilidad">Resolución de problemas matemáticos</article>
+                <article class="habilidad">Experiencia en enseñanza técnica</article>
+            </div>
+        </section>
+
+        <section id="proyectos">
+            <h2>Proyectos</h2>
+            <div class="lineaDecorativa"></div>
+
+            <div class="grillaProyectos">
+                <article class="proyecto">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Sistema de gestión académica">
+                    <h3>Gestión académica</h3>
+                    <p>Aplicación pensada para organizar información académica y facilitar tareas administrativas.</p>
+                </article>
+
+                <article class="proyecto">
+                    <img src="https://images.unsplash.com/photo-1509228627152-72ae9ae6848d" alt="Plataforma de apoyo educativo digital">
+                    <h3>Plataforma de apoyo educativo</h3>
+                    <p>Proyecto orientado a acompañar el aprendizaje de temas técnicos mediante recursos digitales.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="lineaDecorativa"></div>
+
+            <form action="https://formspree.io/f/xnjoqdby" method="POST" class="formularioContacto">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+                <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ricardo Flores — Portfolio profesional</p>
+        <a href="https://github.com/ricardoflores-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>|</span>
+        <a href="https://linkedin.com/in/ricardoflores-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </footer>
+
+    <script>
+        const botonTema = document.getElementById("botonTema");
+
+        if (localStorage.getItem("tema") === "claro") {
+            document.body.classList.add("claro");
+            botonTema.textContent = "🌙 Modo oscuro";
+        }
+
+        botonTema.addEventListener("click", function () {
+            document.body.classList.toggle("claro");
+
+            const temaClaroActivo = document.body.classList.contains("claro");
+            botonTema.textContent = temaClaroActivo ? "🌙 Modo oscuro" : "☀️ Modo claro";
+            localStorage.setItem("tema", temaClaroActivo ? "claro" : "oscuro");
+        });
+    </script>
+</body>
+</html>
